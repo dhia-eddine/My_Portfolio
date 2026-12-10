@@ -83,6 +83,16 @@ const ExperienceRow = ({ experience, i, openIndex, setOpenIndex }) => {
             </span>
             <span className="block mt-0.5 text-sm text-mute">
               {experience.company_name}
+              {experience.project_name && (
+                <>
+                  <span className="mx-2 text-mute/50" aria-hidden="true">
+                    ·
+                  </span>
+                  <span className="text-accent-soft/90">
+                    {experience.project_name}
+                  </span>
+                </>
+              )}
             </span>
           </span>
         </span>
@@ -137,6 +147,32 @@ const ExperienceRow = ({ experience, i, openIndex, setOpenIndex }) => {
                     <p className="text-sm leading-relaxed text-paper/70">
                       {experience.project_d}
                     </p>
+                    {experience.websiteHref && (
+                      <a
+                        href={experience.websiteHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group mt-4 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-paper hover:text-accent-soft transition-colors duration-300"
+                      >
+                        <span className="link-sweep">
+                          {experience.websiteLabel ?? "Visit website"}
+                        </span>
+                        <svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="transition-transform duration-500 ease-expo group-hover:translate-x-1 group-hover:-translate-y-1"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 17L17 7M17 7H7M17 7v10" />
+                        </svg>
+                      </a>
+                    )}
                   </li>
                 )}
               </ul>

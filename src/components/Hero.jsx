@@ -7,7 +7,7 @@ import { useLoad } from "../lib/LoadContext";
 import { scrollToId } from "../lib/lenis";
 import Magnetic from "./ui/Magnetic";
 import ErrorBoundary from "./ErrorBoundary";
-import portrait from "../assets/dia_head.png";
+import portrait from "../assets/dia_head.jpg";
 
 const ParticleField = lazy(() => import("./canvas/ParticleField"));
 

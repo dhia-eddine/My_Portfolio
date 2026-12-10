@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { projects, siteMeta } from "../constants";
 import { styles } from "../styles";
 import { EASE } from "../utils/motion";
+import { getLenis } from "../lib/lenis";
 import { RevealLines, FadeUp } from "./ui/Reveal";
 
 const ProjectDetail = () => {
@@ -66,12 +67,18 @@ const ProjectDetail = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lightbox]);
 
+  // Lock page scroll while the viewer is open (Lenis ignores body overflow)
+  const viewerOpen = lightbox !== null;
   useEffect(() => {
-    document.body.style.overflow = lightbox !== null ? "hidden" : "";
+    if (!viewerOpen) return undefined;
+    const lenis = getLenis();
+    lenis?.stop();
+    document.body.style.overflow = "hidden";
     return () => {
+      lenis?.start();
       document.body.style.overflow = "";
     };
-  }, [lightbox]);
+  }, [viewerOpen]);
 
   if (!project) {
     return (
