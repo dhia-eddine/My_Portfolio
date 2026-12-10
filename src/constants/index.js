@@ -217,6 +217,7 @@ const experiences = [
     title: "Full Stack Developer",
     company_name: "Moonify-Tech",
     icon: iron_school,
+    project_name: "Iron School",
     date: "Jan 2026 — Present",
     websiteLabel: "Iron School Website",
     websiteHref: "https://iron-school.com/en",
