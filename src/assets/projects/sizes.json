@@ -1,0 +1,86 @@
+{
+  "cobot/control": [
+    1600,
+    1000
+  ],
+  "cobot/glue": [
+    1600,
+    1123
+  ],
+  "cobot/live-poster": [
+    960,
+    600
+  ],
+  "cobot/live": [
+    1600,
+    1000
+  ],
+  "cobot/planner": [
+    1600,
+    1000
+  ],
+  "cobot/production": [
+    1600,
+    1971
+  ],
+  "iron-school/dashboard": [
+    1600,
+    1000
+  ],
+  "iron-school/discipline": [
+    1600,
+    1000
+  ],
+  "iron-school/hall-passes": [
+    1600,
+    1000
+  ],
+  "iron-school/intro": [
+    1600,
+    1000
+  ],
+  "iron-school/mobile-calendar": [
+    840,
+    1826
+  ],
+  "iron-school/mobile-discipline": [
+    840,
+    1826
+  ],
+  "iron-school/mobile-examsweek": [
+    840,
+    1826
+  ],
+  "iron-school/mobile-home": [
+    840,
+    1826
+  ],
+  "iron-school/mobile-marks": [
+    840,
+    1826
+  ],
+  "iron-school/mobile-timetable": [
+    840,
+    1826
+  ],
+  "iron-school/payments": [
+    1600,
+    1000
+  ],
+  "iron-school/planner-arabic": [
+    1600,
+    1000
+  ],
+  "iron-school/planner": [
+    1600,
+    1000
+  ],
+  "iron-school/role": [
+    1600,
+    1000
+  ],
+  "iron-school/timetable": [
+    1600,
+    1000
+  ]
+}

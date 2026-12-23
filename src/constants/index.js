@@ -1,50 +1,12 @@
-import {
-  enova,
-  irontech,
-  iron_school,
-  moonifyTech,
-  logo,
-  proxicon,
-  ironSchoolIntro,
-  ironSchoolAdmin1,
-  ironSchoolAdmin2,
-  ironSchoolAdmin3,
-  ironSchoolAdmin4,
-  ironSchoolAdmin5,
-  ironSchoolAdmin6,
-  ironSchoolAdmin7,
-  ironSchoolAdmin8,
-  ironSchoolMobile1,
-  ironSchoolMobile2,
-  ironSchoolMobile3,
-  ironSchoolMobile4,
-  ironSchoolMobile5,
-  ironSchoolMobile6,
-  ironSchoolMobile7,
-  ironSchoolMobile8,
-  ironSchoolMobile9,
-  ironSchoolMobile10,
-  ironSchoolMobile11,
-  cobotList2,
-  cobotContr,
-  cobotContr2,
-  cobotMoves,
-  cobotSim,
-  trajCr1,
-  trajCr2,
-  trajList,
-  kpiMon,
-  kpiMon2,
-  usersManag,
-  addUser,
-  auth1,
-  pdf1,
-  reportPdf,
-} from "../assets";
+import enova from "../assets/company/enova.png";
+import irontech from "../assets/company/irontech.png";
+import ironSchool from "../assets/company/iron_school.png";
+import moonifyTech from "../assets/company/moonify-tech.png";
+import proxym from "../assets/company/proxicon.png";
 
 export const siteMeta = {
-  firstName: "Dhia",
-  lastName: "Mandhouj",
+  url: "https://dhia-eddine.github.io/My_Portfolio/",
+  shortName: "Dhia Mandhouj",
   fullName: "Dhia Eddine Mandhouj",
   role: "Full-Stack Developer",
   location: "Tunisia",
@@ -53,6 +15,7 @@ export const siteMeta = {
   phone: "+216 53 368 171",
   phoneHref: "+21653368171",
   availability: "Open to new opportunities",
+  cv: `${import.meta.env.BASE_URL}dhia-eddine-mandhouj-cv.pdf`,
 };
 
 export const socials = [
@@ -66,52 +29,48 @@ export const socials = [
 
 export const navLinks = [
   { id: "about", title: "About", index: "01" },
-  { id: "experience", title: "Experience", index: "02" },
-  { id: "stack", title: "Stack", index: "03" },
-  { id: "work", title: "Work", index: "04" },
+  { id: "work", title: "Work", index: "02" },
+  { id: "experience", title: "Experience", index: "03" },
+  { id: "stack", title: "Stack", index: "04" },
   { id: "contact", title: "Contact", index: "05" },
 ];
 
-const services = [
+export const stats = [
+  { value: "2022", label: "Working since" },
+  { value: "07", label: "Roles & internships" },
+  { value: "20/s", label: "Robot readings, live on screen" },
+  { value: "02", label: "Demos to try on this site" },
+];
+
+export const services = [
   {
-    index: "01",
     title: "Full-Stack Development",
     description:
-      "End-to-end web platforms — from data model and API design to polished, production-ready interfaces.",
+      "Whole features, from the data model and the API to the screen someone uses all day.",
     keywords: ["NestJS", "PostgreSQL", "React", "Prisma"],
   },
   {
-    index: "02",
     title: "Frontend Engineering",
     description:
-      "Responsive, animated interfaces with careful attention to performance, detail, and interaction.",
+      "Interfaces for busy work: maps, drag-and-drop planners, live 3D views and dense tables.",
     keywords: ["React", "Next.js", "Tailwind", "Three.js"],
   },
   {
-    index: "03",
     title: "Backend & APIs",
     description:
-      "Secure REST APIs, role-based access control, real-time WebSockets, and automated testing.",
+      "REST APIs with roles and permissions, live updates over WebSockets, and tests around what must not break.",
     keywords: ["NestJS", "Python", "WebSockets", "JWT"],
   },
 ];
 
-const stats = [
-  { value: "2022", label: "Working since" },
-  { value: "07", label: "Roles & internships" },
-  { value: "02", label: "Featured case studies" },
-  { value: "15+", label: "Technologies in play" },
-];
-
-// Names cycled through the scrolling tech marquee
-const technologies = [
+/** Names that scroll past above the stack. */
+export const technologies = [
   "React",
   "TypeScript",
   "NestJS",
   "React Native",
   "Next.js",
   "Angular",
-  "Vite",
   "Tailwind CSS",
   "Three.js",
   "Node.js",
@@ -124,268 +83,362 @@ const technologies = [
   "Java",
 ];
 
-// Grouped, typographic view of the stack
-const techGroups = [
+/** Split by whether I used it at work or on the projects here in 2026. */
+export const techGroups = [
   {
-    index: "01",
     label: "Frontend",
-    items: [
+    now: [
       "React",
       "React Native",
       "Next.js",
-      "Angular",
-      "JavaScript",
       "TypeScript",
-      "Vite",
+      "JavaScript",
       "Tailwind CSS",
-      "Material UI",
       "Three.js",
+      "Vite",
       "PWA",
       "i18n",
     ],
+    before: ["Angular", "Material UI"],
   },
   {
-    index: "02",
     label: "Backend",
-    items: [
-      "NestJS",
-      "Node.js",
-      "Django",
-      "Spring Boot",
-      "Python",
-      "Java",
-      "REST API Design",
-      "WebSockets",
-      "RBAC & JWT Auth",
-    ],
+    now: ["NestJS", "Node.js", "Python", "REST API design", "WebSockets", "RBAC & JWT auth"],
+    before: ["Django", "Spring Boot", "Java"],
   },
   {
-    index: "03",
     label: "Data & Infra",
-    items: [
+    now: [
       "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "IndexedDB",
       "Prisma ORM",
       "TypeORM",
-      "Docker",
-      "Docker Compose",
-      "Nginx",
-      "Git",
-      "GitHub",
+      "Redis",
+      "IndexedDB",
       "Service Workers",
       "Web Workers",
+      "Docker",
+      "Nginx",
+      "Git & GitHub",
     ],
+    before: ["MySQL", "MongoDB"],
   },
   {
-    index: "04",
     label: "Practices",
-    items: [
-      "Offline-First Architecture",
-      "Integration Testing",
-      "E2E Testing",
+    now: [
+      "Offline-first architecture",
+      "Integration testing",
+      "E2E testing",
       "Playwright",
-      "Selenium",
-      "Cucumber",
       "Agile Scrum",
     ],
+    before: ["Selenium", "Cucumber"],
   },
 ];
 
-const experiences = [
+/** Newest first. The first one starts open. */
+export const experiences = [
   {
-    title: "Frontend Developer (Web & Mobile)",
-    company_name: "Moonify-Tech",
-    icon: moonifyTech,
-    date: "Apr 2026 – Present",
+    id: "moonify-frontend",
+    title: "Frontend Developer, web and mobile",
+    company: "Moonify-Tech",
+    logo: moonifyTech,
+    date: "Apr 2026 to now",
+    summary:
+      "An operations platform for snow removal and landscaping teams: dispatchers plan routes on the web, crews carry them out from a phone.",
+    tools: ["React", "React Native", "TypeScript", "Expo", "Redux Persist"],
     points: [
-      "Developed route planning features for snow removal and landscaping operations across a React and TypeScript web application and a React Native and Expo mobile application, integrating live route-builder APIs.",
-      "Built map-based planning workflows with grouped routes, property visits, temporary-route expiration, bulk route deletion, and input validation. Added property-card map focus, address tooltips, and distinct markers for unassigned properties.",
-      "Refined drag-and-drop route editing with full-card dragging, drop-position indicators, and reordering within and between routes and unassigned properties. Improved loading feedback and prevented overlapping group-reorder saves.",
-      "Redesigned route-generation setup with optional time constraints, maximum route duration, default service-time estimates, and configurable start/end locations. Preserved settings and property edits when returning to setup or reopening saved drafts.",
-      "Added plan regeneration after service-time corrections, with confirmation before replacing manual route edits. Built prompts for properties that do not fit route constraints, allowing users to include them or keep the generated plan.",
-      "Fixed route-update failures when adding and deleting routes in the same editing session, and preserved depot details and instructions across route edits.",
-      "Delivered property service-status reporting and filters, and improved mobile route pause and resume workflows with accurate paused-time tracking.",
-      "Reduced mobile storage usage through Redux Persist transforms that remove unused site-map GeoJSON and driving-path data while preserving offline job records, draft notes and images, paused routes, and pending time records.",
-      "Combined mobile job notes and photo submission, improved image selection and background uploads, and introduced in-app What's New announcements with image support. Added unit and component coverage for route planning, geofencing, and storage persistence.",
+      "Route planning on a map: drag stops within and between routes, group routes, and put unassigned properties where they belong.",
+      "When a property doesn't fit the time limits, the planner asks whether to include it anyway or keep the generated plan. Replanning never overwrites manual edits without asking.",
+      "Route setup with optional time constraints, a maximum duration, default service times and separate start and end points.",
+      "Pause and resume for routes in the mobile app, with paused time tracked, plus notes and photos that upload in the background.",
+      "Trimmed what the mobile app stores on the phone by dropping map data it can fetch again, while keeping offline job records, drafts and pending time entries.",
+      "Unit and component tests for route planning, geofencing and saved data.",
     ],
-    project_d:
-      "A web and mobile operations platform for snow removal and landscaping teams, connecting interactive route planning and plan regeneration with geofenced property servicing, offline field records, and job reporting.",
   },
-  {
-    title: "Full Stack Developer",
-    company_name: "Moonify-Tech",
-    icon: iron_school,
-    project_name: "Iron School",
-    date: "Jan 2026 — Present",
-    websiteLabel: "Iron School Website",
-    websiteHref: "https://iron-school.com/en",
-    points: [
-      "Developed and maintained full-stack features across Iron School, a large modular school-management platform, using NestJS, Prisma ORM, PostgreSQL, React, and React Native.",
-      "Extended and refactored domain models, Prisma schemas, database relations, migrations, DTOs, services, and controllers to support new platform requirements and improve maintainability.",
-      "Worked across a multi-platform monorepo covering NestJS APIs, React admin dashboards, and a React Native mobile application, delivering new modules, bug fixes, UI improvements, and long-term maintenance enhancements.",
-      "Designed secure RESTful APIs following NestJS best practices, implementing role-based access control (RBAC), data validation, relational queries, and reliable business logic across multiple platform domains.",
-      "Built and improved admin interfaces for complex data workflows, including dynamic forms, tables, filters, CRUD screens, file handling, and API integrations.",
-      "Wrote and maintained integration and end-to-end tests to improve system reliability, protect critical workflows, and ensure data consistency across full-stack components.",
-      "Built Iron Timetable, an offline-first school timetable planning platform using React, TypeScript, Vite, TailwindCSS, Radix UI, and IndexedDB.",
-      "Engineered a constraint-aware scheduling and validation system, and implemented features including drag-and-drop planning, slot resizing, unplaced-session analysis, undo/redo history, multi-project management, and JSON import/export workflows.",
-      "Improved application responsiveness by using Web Workers for timetable generation, validation, and analysis, while adding PWA support, service workers, cross-tab synchronization, and multilingual support for languages with RTL compatibility.",
-    ],
-    project_d:
-      "Iron School streamlines every aspect of school administration — from student management to parent communication — in one powerful platform.",
-  },
-  {
-    title: "Full Stack Developer",
-    company_name: "Enova Robotics",
-    icon: enova,
-    date: "Feb 2025 — Jun 2025",
-    points: [
-      "Developed a responsive web-based control application for the UR10e collaborative robot.",
-      "Implemented real-time robot monitoring, 3D trajectory visualization, and multi-user management.",
-      "Engineered an intuitive interface using Next.js, React, Tailwind CSS, and Three.js for seamless remote robot operation.",
-      "Integrated NestJS, Python, and WebSockets on the backend for reliable industrial automation workflows.",
-      "Strengthened security and quality with JWT authentication and automated testing (Selenium, Cucumber).",
-    ],
-    project_d:
-      "A web control center for the UR10e cobot: real-time monitoring, 3D trajectory visualization, and multi-user management on a secure WebSocket backend.",
-  },
-  {
-    title: "Backend Developer",
-    company_name: "Proxym",
-    icon: proxicon,
-    date: "Sep 2024 — Oct 2024",
-    points: [
-      "Developed a data processing application using Spring Boot and Spring Batch for efficient handling of large datasets.",
-      "Configured CSV processing pipelines to ensure robust batch execution and data integrity.",
-      "Integrated REST APIs and PostgreSQL to support dynamic and reliable backend operations.",
-      "Collaborated in a team environment using Docker and GitHub for versioning and deployment workflows.",
-    ],
-    project_d:
-      "A scalable batch data-processing service built on Spring Boot, Spring Batch, and PostgreSQL.",
-  },
-  {
-    title: "Full Stack Developer",
-    company_name: "Freelance",
-    icon: logo,
-    date: "Mar 2024 — May 2024",
-    points: [
-      "Developed a data processing application using Spring Boot and Spring Batch for efficient handling of large datasets.",
-      "Configured CSV processing pipelines to ensure robust batch execution and data integrity.",
-      "Integrated REST APIs and PostgreSQL to support dynamic and reliable backend operations.",
-      "Applied clean coding standards and best practices throughout the development process.",
-    ],
-    project_d:
-      "A scalable data-processing application enabling CSV configuration, robust batch execution, and PostgreSQL-based operations.",
-  },
-  {
-    title: "Backend Developer",
-    company_name: "Iron Tech",
-    icon: irontech,
-    date: "Jul 2023 — Aug 2023",
-    points: [
-      "Developed a job assessment platform with a robust backend infrastructure.",
-      "Facilitated seamless assessment tests and comprehensive administrative capabilities.",
-      "Applied the adapter design pattern and followed Agile Scrum for project management.",
-      "Participated in code reviews, providing constructive feedback to other developers.",
-    ],
-    project_d:
-      "A job assessment platform enabling streamlined assessment tests and administration.",
-  },
-  {
-    title: "Web Developer",
-    company_name: "Enova Robotics",
-    icon: enova,
-    date: "Feb 2022 — Jun 2022",
-    points: [
-      "Built and maintained web applications using Angular and Django.",
-      "Defined application constants — colors, spacing, radius, and sizes — for a consistent design system.",
-      "Implemented responsive design, cross-browser compatibility, and Google Maps SDK integration.",
-      "Consumed REST APIs and implemented a forgot-password flow.",
-    ],
-    project_d:
-      "A monitoring dashboard for P-Guard (security robot) with on-demand reporting from laptop or mobile.",
-  },
-];
-
-const projects = [
   {
     id: "iron-school",
-    index: "01",
+    title: "Full-Stack Developer",
+    company: "Moonify-Tech",
+    product: "Iron School",
+    logo: ironSchool,
+    date: "Jan 2026 to now",
+    summary:
+      "A school management platform: the API, the admin dashboard and the parents' phone app, built with a team.",
+    tools: [
+      "NestJS",
+      "React",
+      "React Native",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "Vite",
+      "Tailwind CSS",
+      "IndexedDB",
+      "Web Workers",
+    ],
+    link: { label: "iron-school.com", href: "https://iron-school.com/en" },
+    caseStudy: "iron-school",
+    points: [
+      "Class distribution: a service that proposes how to split a year into balanced classes, for staff to review before anything is saved.",
+      "Exam weeks, marks and report cards, with PDF and Excel exports.",
+      "The timetable planner: a solver, conflict checks and an editor that works offline, with two-way sync to the school's records.",
+      "An audit log, entry passes, payments and pre-registration, across the API and the admin screens.",
+      "Integration tests around the workflows a school can't afford to have break.",
+    ],
+  },
+  {
+    id: "enova-cobot",
+    title: "Full-Stack Developer",
+    company: "Enova Robotics",
+    logo: enova,
+    date: "Feb to Jun 2025",
+    summary:
+      "A web app for planning, running and tracking glue-spraying jobs on a UR10e robot arm. I wrote the frontend and the API, and most of the Python bridge to the robot.",
+    tools: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Three.js",
+      "NestJS",
+      "PostgreSQL",
+      "Python",
+      "WebSockets",
+    ],
+    caseStudy: "enova-robotics-cobot",
+    points: [
+      "Live control from the browser: power, brakes, start, pause and stop, with the arm's position streaming back into a 3D view.",
+      "Production tracking by day and by piece, with PDF reports.",
+      "Admin and operator accounts with JWT sign-in.",
+    ],
+  },
+  {
+    id: "proxym",
+    title: "Backend Developer",
+    company: "Proxym",
+    logo: proxym,
+    date: "Sep to Oct 2024",
+    summary:
+      "A batch service that reads large CSV files into PostgreSQL with Spring Batch, with a REST API on top. Built in a team, with Docker and GitHub.",
+    tools: ["Java", "Spring Boot", "PostgreSQL", "Docker"],
+  },
+  {
+    id: "freelance",
+    title: "Full-Stack Developer",
+    company: "Freelance",
+    date: "Mar to May 2024",
+    summary:
+      "A data-processing application where the client configures the CSV imports and the jobs run in batches.",
+    tools: ["Java", "Spring Boot", "PostgreSQL"],
+  },
+  {
+    id: "iron-tech",
+    title: "Backend Developer",
+    company: "Iron Tech",
+    logo: irontech,
+    date: "Jul to Aug 2023",
+    summary:
+      "A job assessment platform: the tests candidates take, and the admin side that manages them.",
+    tools: [],
+  },
+  {
+    id: "enova-web",
+    title: "Web Developer",
+    company: "Enova Robotics",
+    logo: enova,
+    date: "Feb to Jun 2022",
+    summary:
+      "A monitoring dashboard for P-Guard, a security robot, with Google Maps and reports on demand from a laptop or a phone.",
+    tools: ["Angular", "Django", "Python"],
+  },
+];
+
+export const projects = [
+  {
+    id: "iron-school",
     name: "Iron School",
-    tagline: "School Management Platform",
+    kind: "school management platform",
+    tagline: "The office, the teachers and the parents, on the same records",
     year: "2026",
-    role: "Full-Stack Development",
+    role: "Full-stack developer in a team",
+    company: "Moonify-Tech",
     description:
-      "Iron School streamlines every aspect of school administration — from student management and parent communication to payroll, employee contracts, and payment tracking — all in one powerful platform. Built with NestJS, PostgreSQL, Prisma ORM, React, and React Native.",
-    tags: [
-      { name: "NestJS" },
-      { name: "React" },
-      { name: "React Native" },
-      { name: "PostgreSQL" },
-      { name: "Prisma" },
+      "Iron School runs a school's administration: enrollment, timetables, exams and marks, discipline, payments and payroll. Staff work in a React dashboard, parents follow their children in a React Native app, and both talk to the same NestJS and PostgreSQL backend.",
+    seo: "Case study: Iron School, a school management platform built with NestJS, PostgreSQL, Prisma, React and React Native. Work by Dhia Eddine Mandhouj.",
+    tools: ["NestJS", "PostgreSQL", "Prisma", "Redis", "React", "React Native"],
+    link: { label: "Visit iron-school.com", href: "https://iron-school.com/en" },
+    hero: {
+      image: "iron-school/intro",
+      alt: "The admin dashboard with a school day's sessions, and the parents' phone app on its home screen",
+    },
+    story: [
+      {
+        title: "The problem",
+        text: "A mark is entered once, but the office, the teacher and the parent all need it, each with different rights. In the picture above, the office has the whole school's day, and a parent has one child.",
+      },
+      {
+        title: "The decision",
+        text: "When software makes a big suggestion, people should sign it off. Class distribution never saves by itself: staff review the proposal, and if a student's record changed in the meantime, the server refuses it and asks for a new one.",
+      },
+      {
+        title: "My part",
+        text: "I joined in January 2026 and work across all three parts: the API, the admin dashboard and the parents' app. The list below is what I built or had a large share in.",
+      },
     ],
-    image: ironSchoolAdmin1,
-    gallery: [
-      ironSchoolIntro,
-      ironSchoolAdmin1,
-      ironSchoolAdmin2,
-      ironSchoolAdmin3,
-      ironSchoolAdmin4,
-      ironSchoolAdmin5,
-      ironSchoolAdmin6,
-      ironSchoolAdmin7,
-      ironSchoolAdmin8,
-      ironSchoolMobile1,
-      ironSchoolMobile2,
-      ironSchoolMobile3,
-      ironSchoolMobile4,
-      ironSchoolMobile5,
-      ironSchoolMobile6,
-      ironSchoolMobile7,
-      ironSchoolMobile8,
-      ironSchoolMobile9,
-      ironSchoolMobile10,
-      ironSchoolMobile11,
+    system: {
+      columns: [
+        [
+          ["Admin dashboard", "React", "Where the office and the teachers work."],
+          ["Parents' app", "React Native", "Marks, timetable, exams and discipline, per child."],
+          ["Timetable planner", "React, offline", "Plans in the browser with no connection, then syncs."],
+        ],
+        [["The API", "NestJS", "One set of rules for all three: who may see a record, and who may change it."]],
+        [
+          ["Records", "PostgreSQL, Prisma", "Students, marks, payments and the audit log."],
+          ["Short-lived data", "Redis", "Rate limits, and timetables on their way between apps."],
+          ["Phone alerts", "Firebase", "Messages that reach parents when the app is closed."],
+        ],
+      ],
+      links: [
+        [[0, 0], [1, 0], [2, 0]],
+        [[0, 0], [0, 1], [0, 2]],
+      ],
+    },
+    built: [
+      {
+        title: "Class distribution",
+        text: "Splits a year into classes, weighing last year's averages, boys and girls, brothers and sisters, and which classmates were together before.",
+      },
+      {
+        title: "The timetable planner",
+        text: "Builds the school's week in the browser, offline, and syncs both ways with the platform. On my laptop it placed 350 of a demo school's 351 sessions in 19 seconds.",
+      },
+      {
+        title: "Exams and marks",
+        text: "Exam weeks, averages and report cards, with exports to PDF and Excel.",
+      },
+      {
+        title: "A record of who did what",
+        text: "The audit log behind the Audit Information tab, and work on roles and permissions.",
+      },
+      {
+        title: "The daily office",
+        text: "Entry passes for students who missed a session, payments, pre-registration and meeting requests.",
+      },
     ],
-    source_code_link: "https://iron-school.com/en",
-    link_label: "Visit Website",
+    galleries: [
+      {
+        title: "Admin dashboard",
+        note: "Demo data.",
+        layout: "screens",
+        shots: [
+          ["iron-school/dashboard", "The day's sessions and activity"],
+          ["iron-school/timetable", "A class's week, with a check against other classes"],
+          ["iron-school/discipline", "Discipline statistics"],
+          ["iron-school/hall-passes", "Entry passes for students who missed a session"],
+          ["iron-school/payments", "Payments"],
+          ["iron-school/role", "What one role may do, resource by resource"],
+          ["iron-school/planner", "The timetable planner, with every class at once"],
+          ["iron-school/planner-arabic", "One class in Arabic, with the layout mirrored"],
+        ],
+      },
+      {
+        title: "Mobile app for parents",
+        layout: "phones",
+        shots: [
+          ["iron-school/mobile-home", "Home"],
+          ["iron-school/mobile-marks", "Marks by subject"],
+          ["iron-school/mobile-timetable", "Timetable"],
+          ["iron-school/mobile-examsweek", "Exam week"],
+          ["iron-school/mobile-discipline", "Discipline"],
+          ["iron-school/mobile-calendar", "School calendar"],
+        ],
+      },
+    ],
   },
   {
     id: "enova-robotics-cobot",
-    index: "02",
-    name: "UR10e Cobot Control",
-    tagline: "Industrial Robot Interface",
-    year: "2025",
-    role: "Full-Stack Development",
+    name: "UR10e cobot control",
+    kind: "robot arm web app",
+    tagline: "Plan a spray job, check it, then watch the arm do it",
+    year: "2025, rebuilt in 2026",
+    role: "Full-stack developer",
+    company: "Enova Robotics",
     description:
-      "Responsive web-based control application for the UR10e collaborative robot, featuring real-time monitoring, 3D trajectory visualization, and multi-user management. Built with Next.js, React, Tailwind CSS, and Three.js on the frontend, with a secure backend using NestJS, Python, WebSockets, and JWT authentication.",
-    tags: [
-      { name: "Next.js" },
-      { name: "React" },
-      { name: "NestJS" },
-      { name: "Three.js" },
-      { name: "Tailwind" },
+      "A web app for glue-spraying with a UR10e robot arm. You pick a part, draw where the glue should go, and see how much it will use and what it will cover. If the arm can get there without hitting anything, you run it and follow along in 3D.",
+    seo: "Case study: a web app that plans, checks and runs glue-spraying jobs on a UR10e robot arm, with a live 3D view. Work by Dhia Eddine Mandhouj.",
+    tools: ["Next.js", "TypeScript", "Three.js", "NestJS", "PostgreSQL", "Python"],
+    hero: {
+      image: "cobot/live",
+      alt: "A 3D view of the robot arm spraying glue on a gear, with glue used and coverage per side",
+    },
+    story: [
+      {
+        title: "The problem",
+        text: "A person thinks about the part: cover this gear, evenly, on every side. A robot arm needs a position and an angle for its tool at every point on the way. The planner turns one into the other.",
+      },
+      {
+        title: "The decision",
+        text: "Check the whole path before anything moves. The planner works out all six joints along every stroke and looks for points out of reach, joints that would have to spin too fast, and collisions with the part or the floor. A job that fails can't be saved.",
+      },
+      {
+        title: "The state of it",
+        text: "The first version ran in 2025 against Universal Robots' own simulator. I rebuilt the interface and the planner in December 2026. The pictures here use demo data and a simulated robot.",
+      },
     ],
-    image: cobotSim,
-    gallery: [
-      cobotSim,
-      cobotList2,
-      cobotContr,
-      cobotContr2,
-      cobotMoves,
-      trajCr1,
-      trajCr2,
-      trajList,
-      kpiMon,
-      kpiMon2,
-      usersManag,
-      addUser,
-      auth1,
-      pdf1,
-      reportPdf,
+    system: {
+      columns: [
+        [["Web app", "Next.js, Three.js", "Plans the job, checks it, and shows the arm in 3D while it works."]],
+        [
+          ["The API", "NestJS", "People, robots, saved jobs, glue and production."],
+          ["The bridge", "Python, Socket.IO", "Joint angles out, about 20 times a second. Start, pause and stop in."],
+        ],
+        [
+          ["Records", "PostgreSQL", "Every job that was planned and every piece that was made."],
+          ["The robot", "UR10e", "Reports its state and takes commands over the network."],
+        ],
+      ],
+      links: [
+        [[0, 0], [0, 1]],
+        [[0, 0], [1, 1]],
+      ],
+    },
+    built: [
+      {
+        title: "The spray planner",
+        text: "Six kinds of part, from a gear to a pipe. Draw strokes on any side or have a side covered for you, then read off the glue used, the coverage and the film thickness.",
+      },
+      {
+        title: "The live view",
+        text: "A Python bridge reads the arm's joints about 20 times a second, and the 3D arm in the browser moves with them.",
+      },
+      {
+        title: "Running it",
+        text: "Power, brakes, start, pause and stop from the browser, for more than one robot.",
+      },
+      {
+        title: "Glue and production",
+        text: "Pieces, spraying time and glue per piece, charted by day and exported as a PDF. Each glue tank's level is tracked too, with a warning when one runs low.",
+      },
+    ],
+    demo: {
+      title: "Try it: spray the gear",
+      short: "Spray a gear, against the planner",
+      text: "The real planner works in 3D, on every side of the part. This is a small version, written for this page: one gear from above, and the same way of counting. The planner goes first, then you hold the gun.",
+    },
+    galleries: [
+      {
+        title: "In the app",
+        note: "Demo data and a simulated robot.",
+        layout: "screens",
+        shots: [
+          ["cobot/planner", "Planning a job: pick a part, place it, cover it"],
+          ["cobot/control", "The control page during a run"],
+          ["cobot/production", "Production by day"],
+          ["cobot/glue", "Glue tanks and what they have left"],
+        ],
+      },
     ],
   },
 ];
-
-export { services, stats, technologies, techGroups, experiences, projects };

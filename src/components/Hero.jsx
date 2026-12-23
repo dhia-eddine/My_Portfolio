@@ -1,221 +1,97 @@
-import { lazy, Suspense, useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { styles } from "../styles";
+import portrait from "../assets/portrait-lg.webp";
+import portraitSmall from "../assets/portrait-sm.webp";
 import { siteMeta } from "../constants";
-import { EASE } from "../utils/motion";
-import { useLoad } from "../lib/LoadContext";
-import { scrollToId } from "../lib/lenis";
-import Magnetic from "./ui/Magnetic";
-import ErrorBoundary from "./ErrorBoundary";
-import portrait from "../assets/dia_head.jpg";
+import Arrow from "./Arrow";
+import Dunes from "./Dunes";
 
-const ParticleField = lazy(() => import("./canvas/ParticleField"));
+const Hero = () => (
+  <section className="hero relative flex min-h-[100svh] flex-col overflow-hidden">
+    <div className="absolute inset-x-0 bottom-0 h-[72%]" aria-hidden="true">
+      <Dunes />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
+    </div>
 
-const lineVariants = {
-  hidden: { y: "110%" },
-  show: (delay) => ({
-    y: "0%",
-    transition: { duration: 1.1, ease: EASE, delay },
-  }),
-};
+    <div className="arrive page pointer-events-none relative flex flex-1 flex-col justify-between gap-8 pb-6 pt-24 sm:pt-28 lg:pt-32 flat:gap-4 flat:pb-4 flat:pt-[4.5rem] [&_a]:pointer-events-auto">
+      <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-start flat:grid-cols-[1fr_auto]">
+        <h1 className="select-none font-name text-name font-medium uppercase lg:text-name-wide flat:text-[min(8.4vw,20vh)]">
+          <span className="mask">
+            <span>
+              Dhia <span className="outline-text">Eddine</span>{" "}
+            </span>
+          </span>
+          <span className="mask" style={{ "--i": 1 }}>
+            <span>
+              Mandhouj<span className="text-accent">.</span>
+            </span>
+          </span>
+        </h1>
 
-const fadeVariants = {
-  hidden: { opacity: 0, y: 24 },
-  show: (delay) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: EASE, delay },
-  }),
-};
-
-const portraitVariants = {
-  hidden: { opacity: 0, y: 32, scale: 0.96 },
-  show: (delay) => ({
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 1.05, ease: EASE, delay },
-  }),
-};
-
-const Hero = () => {
-  const { ready } = useLoad();
-  const sectionRef = useRef(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
-
-  const anim = ready ? "show" : "hidden";
-
-  return (
-    <section
-      ref={sectionRef}
-      className="relative w-full min-h-[100svh] flex flex-col overflow-hidden"
-    >
-      {/* Three.js particle dunes — horizon under the typography */}
-      <div className="absolute inset-x-0 bottom-0 h-[68%] pointer-events-none">
-        <ErrorBoundary fallback={null}>
-          <Suspense fallback={null}>
-            <ParticleField className="w-full h-full" />
-          </Suspense>
-        </ErrorBoundary>
-        {/* Soft floor fade so particles melt into the page */}
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
+        <div
+          className="arrive-photo relative mx-auto w-[min(50vw,17rem)] lg:mx-0 lg:mr-3 lg:w-[clamp(17rem,25vw,25rem)] flat:mx-0 flat:w-[min(38vh,20vw)]"
+        >
+          <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-xl border border-line" />
+          <img
+            src={portrait}
+            srcSet={`${portraitSmall} 400w, ${portrait} 720w`}
+            sizes="(min-width: 1024px) 25vw, min(50vw, 17rem)"
+            alt="Dhia Eddine Mandhouj, smiling, in a navy jacket and white shirt"
+            width="720"
+            height="720"
+            className="relative h-auto w-full rounded-xl"
+          />
+        </div>
       </div>
 
-      <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
-        className={`${styles.paddingX} relative z-10 max-w-[1680px] mx-auto w-full min-h-[100svh] flex flex-col justify-between gap-[clamp(1.5rem,4vh,3.5rem)] pb-5 pt-24 sm:pt-28 lg:pt-20`}
-      >
-        {/* Identity + portrait */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <h1 className={`${styles.heroHeadText} lg:col-span-7`}>
-            <span className="mask-line">
-              <motion.span
-                className="block will-change-transform"
-                variants={lineVariants}
-                custom={0.25}
-                initial="hidden"
-                animate={anim}
-              >
-                Dhia <span className="text-stroke">Eddine</span>
-              </motion.span>
-            </span>
-            <span className="mask-line">
-              <motion.span
-                className="block will-change-transform"
-                variants={lineVariants}
-                custom={0.37}
-                initial="hidden"
-                animate={anim}
-              >
-                Mandhouj<span className="text-accent">.</span>
-              </motion.span>
-            </span>
-          </h1>
-
-          <motion.div
-            variants={portraitVariants}
-            custom={0.48}
-            initial="hidden"
-            animate={anim}
-            className="lg:col-span-5 lg:col-start-8 flex justify-center lg:justify-end"
-          >
-            <div className="relative w-full max-w-[200px] xs:max-w-[240px] sm:max-w-[280px] lg:max-w-[320px] xl:max-w-[360px]">
-              <div
-                className="absolute top-3 left-3 -right-3 -bottom-3 rounded-lg border hairline pointer-events-none hidden sm:block"
-                aria-hidden="true"
-              />
-              <div className="relative overflow-hidden rounded-lg border hairline bg-ink-700 shadow-[0_24px_80px_-20px_rgba(135,87,255,0.22)]">
-                <img
-                  src={portrait}
-                  alt="Dhia Eddine Mandhouj"
-                  width={720}
-                  height={720}
-                  decoding="async"
-                  className="w-full aspect-square object-cover object-[center_12%]"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink via-ink/60 to-transparent pointer-events-none" />
-                <div className="absolute top-0 left-0 h-full w-px bg-accent/40" aria-hidden="true" />
-              </div>
-            </div>
-          </motion.div>
+      <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto] flat:grid-cols-[1fr_auto]">
+        <div className="arrive-late quiet w-fit" style={{ "--i": 2 }}>
+          <p className="eyebrow">{siteMeta.role}</p>
+          <p className="mt-4 max-w-[29rem] text-[clamp(1.0625rem,1.4vw,1.25rem)] leading-relaxed text-mute flat:mt-2 flat:text-base">
+            I build web applications end to end, from{" "}
+            <span className="text-fg">NestJS backends</span> to{" "}
+            <span className="text-fg">React and Three.js frontends</span>.
+          </p>
         </div>
-
-        {/* Statement + CTAs */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <motion.div
-            variants={fadeVariants}
-            custom={0.55}
-            initial="hidden"
-            animate={anim}
-            className="lg:col-span-5"
-          >
-            <p className="eyebrow mb-4">{siteMeta.role}</p>
-            <p className="text-mute text-base sm:text-lg leading-relaxed max-w-md">
-              I build elegant, performant web applications — from robust{" "}
-              <span className="text-paper">NestJS backends</span> to immersive{" "}
-              <span className="text-paper">React &amp; Three.js frontends</span>.
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={fadeVariants}
-            custom={0.68}
-            initial="hidden"
-            animate={anim}
-            className="lg:col-span-7 flex flex-wrap items-center gap-6 lg:justify-end"
-          >
-            <Magnetic>
-              <button
-                onClick={() => scrollToId("work")}
-                data-cursor="link"
-                className="group inline-flex items-center gap-3 rounded-full bg-paper text-ink px-7 py-3.5 text-sm font-semibold transition-colors duration-300 hover:bg-accent hover:text-white"
-              >
-                View selected work
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="transition-transform duration-500 ease-expo group-hover:translate-y-0.5"
-                >
-                  <path d="M12 5v14M19 12l-7 7-7-7" />
-                </svg>
-              </button>
-            </Magnetic>
-            <button
-              onClick={() => scrollToId("contact")}
-              className="link-sweep font-mono text-[12px] tracking-[0.18em] uppercase text-paper"
-            >
-              Get in touch
-            </button>
-          </motion.div>
-        </div>
-
-        {/* Bottom meta bar */}
-        <motion.div
-          variants={fadeVariants}
-          custom={0.85}
-          initial="hidden"
-          animate={anim}
-          className="border-t hairline pt-5 flex items-center justify-between gap-4"
+        <div
+          className="arrive-late quiet flex w-fit flex-wrap items-center gap-x-7 gap-y-3 flat:flex-col flat:items-end flat:gap-1"
+          style={{ "--i": 3 }}
         >
-          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-mute">
-            Based in {siteMeta.location} — working worldwide
-          </span>
-          <span
-            className="hidden sm:flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase text-mute"
-            aria-hidden="true"
-          >
-            Scroll
-            <span className="relative w-px h-8 bg-paper/20 overflow-hidden">
-              <motion.span
-                className="absolute top-0 left-0 w-full h-1/2 bg-accent-soft"
-                animate={{ y: ["-100%", "220%"] }}
-                transition={{
-                  duration: 1.6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-            </span>
-          </span>
-          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-mute">
-            ©2026
-          </span>
-        </motion.div>
-      </motion.div>
-    </section>
-  );
-};
+          <a href="#work" className="button button-solid group px-7">
+            View selected work
+            <Arrow
+              to="down"
+              className="transition-transform duration-500 ease-expo group-hover:translate-y-0.5"
+            />
+          </a>
+          <div className="flex gap-x-7">
+            <a
+              href={siteMeta.cv}
+              download
+              className="label flex min-h-[2.75rem] items-center text-fg"
+            >
+              <span className="sweep">Download CV</span>
+            </a>
+            <a
+              href="#contact"
+              className="label flex min-h-[2.75rem] items-center text-fg"
+            >
+              <span className="sweep">Get in touch</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        className="arrive-late flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-5 flat:pt-3"
+        style={{ "--i": 4 }}
+      >
+        <p className="label">Based in {siteMeta.location}, working worldwide</p>
+        <p className="label flex items-center gap-2.5">
+          <span className="h-2 w-2 rounded-full bg-emerald" />
+          {siteMeta.availability}
+        </p>
+      </div>
+    </div>
+  </section>
+);
 
 export default Hero;
