@@ -699,9 +699,17 @@ details.role > summary::-webkit-details-marker {
 
 /* ── Page changes ─────────────────────────────────────── */
 
-::view-transition-old(root),
+::view-transition {
+  background: rgb(var(--bg));
+}
+
+/* The old page goes first, so the two texts are never read through each other. */
+::view-transition-old(root) {
+  animation: page-out 0.12s linear both;
+}
+
 ::view-transition-new(root) {
-  animation-duration: 0.28s;
+  animation: page-in 0.24s 0.1s linear both;
 }
 
 ::view-transition-group(project-picture) {
@@ -716,6 +724,34 @@ details.role > summary::-webkit-details-marker {
   height: 100%;
   object-fit: cover;
   object-position: top;
+  mix-blend-mode: normal;
+}
+
+/* The clicked picture travels in front, then gives way to the new one. */
+::view-transition-old(project-picture) {
+  z-index: 1;
+  animation: page-out 0.25s 0.35s linear both;
+}
+
+::view-transition-new(project-picture) {
+  animation: none;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Otherwise a phone darkens the whole card for a moment when it is tapped. */
+a:has([data-morph]) {
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

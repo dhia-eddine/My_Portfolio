@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { projects } from "../constants";
 import { projectPath } from "../lib/pages";
+import { HERO_SIZES } from "../lib/shots";
 import Contact from "./Contact";
 import GlueDemo from "./GlueDemo";
 import NotFound from "./NotFound";
@@ -52,7 +53,7 @@ const ProjectPage = () => {
             <Shot
               name={project.hero.image}
               alt={project.hero.alt}
-              sizes="(min-width: 1680px) 1490px, 92vw"
+              sizes={HERO_SIZES}
               eager
               className="shot-frame rounded-xl bg-surface"
             />
@@ -176,6 +177,7 @@ const ProjectPage = () => {
 
         <PageLink
           to={projectPath(next.id)}
+          hero={next.hero.image}
           className="group block border-t border-line transition-colors duration-500 hover:bg-surface"
         >
           <span className="page grid items-center gap-x-14 gap-y-8 py-12 sm:grid-cols-[1fr_minmax(0,24rem)] lg:py-16">
