@@ -1,111 +1,65 @@
-import { lazy, Suspense, useEffect } from "react";
-import { MotionConfig } from "framer-motion";
-import {
-  HashRouter,
-  Routes,
-  Route,
-  Navigate,
-  useLocation,
-} from "react-router-dom";
+import { useEffect, useLayoutEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Experience from "./components/Experience";
+import Header from "./components/Header";
 import Hero from "./components/Hero";
-import Navbar from "./components/Navbar";
-import Tech from "./components/Tech";
-import Works from "./components/Works";
-import Preloader from "./components/ui/Preloader";
-import CustomCursor from "./components/ui/CustomCursor";
-import { initLenis, scrollToId } from "./lib/lenis";
-import { siteMeta } from "./constants";
+import NotFound from "./components/NotFound";
+import ProjectPage from "./components/ProjectPage";
+import Stack from "./components/Stack";
+import Work from "./components/Work";
+import { notFoundPage, pages } from "./lib/pages";
+import { useReveals } from "./lib/reveal";
 
-const ProjectDetail = lazy(() => import("./components/ProjectDetail"));
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-const ScrollToHash = () => {
-  const { pathname, search, hash, state } = useLocation();
+/** Title and scroll position for each page and #section. */
+const PageState = () => {
+  const { pathname, hash, key } = useLocation();
+  useReveals(pathname);
+
   useEffect(() => {
-    const params = new URLSearchParams(search);
-    const targetId =
-      params.get("scrollTo") ?? state?.scrollTo ?? hash?.replace("#", "");
-    const timers = [];
+    const path = pathname.replace(/\/*$/, "/");
+    const page = pages.find((entry) => entry.path === path) ?? notFoundPage;
+    document.title = page.title;
+  }, [pathname]);
 
-    if (pathname === "/" && targetId) {
-      const tryScroll = (attempts = 0) => {
-        if (!scrollToId(targetId, { immediate: attempts > 0 }) && attempts < 10) {
-          timers.push(setTimeout(() => tryScroll(attempts + 1), 100));
-        }
-      };
-      requestAnimationFrame(() => tryScroll());
+  useIsomorphicLayoutEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    // "default" is the first load, where the browser restores the position.
+    else if (key !== "default")
+      window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash, key]);
 
-      [250, 700, 1300, 2200].forEach((delay) => {
-        timers.push(
-          setTimeout(() => {
-            scrollToId(targetId, { immediate: true });
-          }, delay),
-        );
-      });
-    }
-
-    return () => timers.forEach((timer) => clearTimeout(timer));
-  }, [pathname, search, hash, state]);
   return null;
 };
 
-const HomePage = () => {
-  useEffect(() => {
-    document.title = `${siteMeta.fullName} | Full Stack Developer`;
-  }, []);
+const Home = () => (
+  <>
+    <main id="main">
+      <Hero />
+      <About />
+      <Work />
+      <Experience />
+      <Stack />
+    </main>
+    <Contact />
+  </>
+);
 
-  return (
-    <>
-      <ScrollToHash />
-      <Navbar />
-      <main id="main">
-        <Hero />
-        <About />
-        <Experience />
-        <Tech />
-        <Works />
-        <Contact />
-      </main>
-    </>
-  );
-};
-
-const App = () => {
-  useEffect(() => {
-    initLenis();
-  }, []);
-
-  return (
-    <MotionConfig reducedMotion="user">
-      <HashRouter>
-        <Preloader />
-        <CustomCursor />
-        <div className="relative">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route
-              path="/project/:id"
-              element={
-                <Suspense
-                  fallback={
-                    <div className="min-h-screen flex items-center justify-center font-mono text-[11px] tracking-[0.22em] uppercase text-mute">
-                      Loading project…
-                    </div>
-                  }
-                >
-                  <Navbar />
-                  <ProjectDetail />
-                </Suspense>
-              }
-            />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </div>
-      </HashRouter>
-    </MotionConfig>
-  );
-};
+const App = () => (
+  <>
+    <Header />
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/project/:id" element={<ProjectPage />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+    <PageState />
+  </>
+);
 
 export default App;

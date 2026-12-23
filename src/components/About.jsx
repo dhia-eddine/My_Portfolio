@@ -1,102 +1,76 @@
-/* eslint-disable react/prop-types -- service shape from constants */
-import { motion } from "framer-motion";
+import { Fragment } from "react";
 import { services, stats } from "../constants";
-import { SectionWrapper } from "../hoc";
-import { EASE } from "../utils/motion";
-import SectionHeading from "./ui/SectionHeading";
-import { FadeUp } from "./ui/Reveal";
+import SectionHeading from "./SectionHeading";
 
-const ServiceRow = ({ service, i }) => (
-  <motion.li
-    initial={{ opacity: 0, y: 32 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-10% 0px" }}
-    transition={{ duration: 0.8, ease: EASE, delay: i * 0.08 }}
-    className="group relative border-t hairline last:border-b overflow-hidden"
-  >
-    {/* Hover sweep */}
-    <div className="absolute inset-0 bg-ink-700 origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-expo" />
+/** Word by word, so each can light up on its own. The second part stands out. */
+const statement = [
+  ["I build the software other people run their day on:", false],
+  ["a school's office, a snowplow crew, a robot arm.", true],
+].flatMap(([text, bright]) => text.split(" ").map((word) => ({ word, bright })));
 
-    <div className="relative grid grid-cols-12 items-baseline gap-4 py-7 sm:py-9">
-      <span className="col-span-2 sm:col-span-1 font-mono text-[11px] text-accent-soft/80">
-        ({service.index})
-      </span>
-      <h3 className="col-span-10 sm:col-span-4 font-display text-xl sm:text-2xl lg:text-3xl font-medium text-paper transition-transform duration-500 ease-expo group-hover:translate-x-2">
-        {service.title}
-      </h3>
-      <p className="col-span-10 col-start-3 sm:col-span-5 sm:col-start-6 text-sm sm:text-[15px] leading-relaxed text-mute">
-        {service.description}
-      </p>
-      <div className="col-span-10 col-start-3 sm:col-span-2 sm:col-start-11 flex sm:flex-col flex-wrap gap-x-3 gap-y-1 sm:items-end">
-        {service.keywords.map((k) => (
-          <span
-            key={k}
-            className="font-mono text-[10px] tracking-[0.14em] uppercase text-mute/70"
-          >
-            {k}
-          </span>
-        ))}
+const About = () => (
+  <section id="about" className="page scroll-mt-16 py-20 lg:py-24">
+    <SectionHeading index="01" label="About me" lines={["Overview"]}>
+      <div className="lg:pt-2">
+        <p className="lit font-display text-statement">
+          {statement.map(({ word, bright }, i) => (
+            <Fragment key={i}>
+              <span className={bright ? "text-accent-text" : ""} style={{ "--i": i }}>
+                {word}
+              </span>{" "}
+            </Fragment>
+          ))}
+        </p>
+        <p className="mt-8 max-w-[38rem] text-lead text-mute">
+          I&apos;ve worked on the web since 2022. Angular and Django first, then
+          Java and Spring Boot, and these days TypeScript from the database to
+          the phone, with Python where a robot is involved.
+        </p>
       </div>
-    </div>
-  </motion.li>
+    </SectionHeading>
+
+    <dl
+      className="mt-16 grid grid-cols-2 border-l border-t border-line lg:mt-20 lg:grid-cols-4"
+      data-reveal=""
+    >
+      {stats.map(({ value, label }) => (
+        <div
+          key={label}
+          className="flex flex-col-reverse justify-end border-b border-r border-line p-5 sm:p-8"
+        >
+          <dt className="label mt-3">{label}</dt>
+          <dd className="display text-4xl sm:text-5xl">{value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h3 className="eyebrow mt-16 lg:mt-20">What I do</h3>
+    <ul className="mt-8">
+      {services.map(({ title, description, keywords }, i) => (
+        <li
+          key={title}
+          className="group relative border-t border-line last:border-b"
+          data-reveal=""
+        >
+          <div className="absolute inset-0 origin-bottom scale-y-0 bg-surface transition-transform duration-500 ease-expo group-hover:scale-y-100" />
+          <div className="relative grid gap-x-6 gap-y-3 py-7 sm:grid-cols-12 sm:py-9">
+            <p className="label text-accent-text sm:col-span-1 sm:pt-2" aria-hidden="true">
+              0{i + 1}
+            </p>
+            <h4 className="display text-heading transition-transform duration-500 ease-expo group-hover:translate-x-2 sm:col-span-4">
+              {title}
+            </h4>
+            <p className="max-w-[34rem] text-mute sm:col-span-5">{description}</p>
+            <p className="label flex flex-wrap gap-x-4 gap-y-1 sm:col-span-2 sm:flex-col sm:items-end">
+              {keywords.map((keyword) => (
+                <span key={keyword}>{keyword}</span>
+              ))}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
 );
 
-const About = () => {
-  return (
-    <>
-      <SectionHeading index="01" eyebrow="About me" lines={["Overview"]} />
-
-      <div className="mt-14 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <FadeUp className="lg:col-span-8 lg:col-start-5" delay={0.1}>
-          <p className="font-display text-display-md text-paper/90 font-normal max-w-3xl">
-            I&apos;m a full-stack developer who turns complex requirements into{" "}
-            <span className="text-accent-soft">efficient, scalable</span> and
-            user-friendly products — fluent in{" "}
-            <span className="text-accent-soft">TypeScript, Java and Python</span>,
-            at home with React, NextJS and NestJS.
-          </p>
-          <p className="mt-8 text-mute text-base sm:text-lg leading-relaxed max-w-xl">
-            My expertise allows me to quickly grasp new concepts and work
-            closely with clients and teams to ship solutions that solve
-            real-world challenges — from school platforms to industrial robot
-            interfaces.
-          </p>
-        </FadeUp>
-      </div>
-
-      {/* Stats */}
-      <div className="mt-20 sm:mt-28 grid grid-cols-2 lg:grid-cols-4 border-t border-l hairline">
-        {stats.map((stat, i) => (
-          <FadeUp
-            key={stat.label}
-            delay={i * 0.06}
-            y={20}
-            className="border-b border-r hairline p-6 sm:p-8"
-          >
-            <p className="font-display text-4xl sm:text-5xl font-medium text-paper">
-              {stat.value}
-            </p>
-            <p className="mt-3 font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-mute">
-              {stat.label}
-            </p>
-          </FadeUp>
-        ))}
-      </div>
-
-      {/* Services */}
-      <div className="mt-20 sm:mt-28">
-        <FadeUp y={0}>
-          <span className="eyebrow mb-10 inline-flex">What I do</span>
-        </FadeUp>
-        <ul className="list-none">
-          {services.map((service, i) => (
-            <ServiceRow key={service.index} service={service} i={i} />
-          ))}
-        </ul>
-      </div>
-    </>
-  );
-};
-
-const AboutSection = SectionWrapper(About, "about");
-export default AboutSection;
+export default About;

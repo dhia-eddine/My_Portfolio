@@ -1,196 +1,167 @@
 import { useEffect, useState } from "react";
-import { SectionWrapper } from "../hoc";
 import { siteMeta, socials } from "../constants";
-import { scrollToTop } from "../lib/lenis";
-import { RevealLines, FadeUp } from "./ui/Reveal";
-import Magnetic from "./ui/Magnetic";
+import Arrow from "./Arrow";
+import Dunes from "./Dunes";
 
-function useLocalTime(timezone) {
-  const [time, setTime] = useState("");
+/** Time in Tunisia, filled in after load because the page is prerendered. */
+const useLocalTime = () => {
+  const [time, setTime] = useState(null);
   useEffect(() => {
-    const format = () =>
-      new Intl.DateTimeFormat("en-GB", {
-        hour: "2-digit",
-        minute: "2-digit",
-        timeZone: timezone,
-      }).format(new Date());
-    setTime(format());
-    const t = setInterval(() => setTime(format()), 30_000);
-    return () => clearInterval(t);
-  }, [timezone]);
+    const update = () =>
+      setTime(
+        new Intl.DateTimeFormat("en-GB", {
+          hour: "2-digit",
+          minute: "2-digit",
+          timeZone: siteMeta.timezone,
+        }).format(new Date()),
+      );
+    update();
+    const timer = setInterval(update, 15_000);
+    return () => clearInterval(timer);
+  }, []);
   return time;
-}
+};
 
-const ArrowIcon = () => (
-  <svg
-    width="0.5em"
-    height="0.5em"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="inline-block shrink-0 transition-transform duration-500 ease-expo group-hover:translate-x-2 group-hover:-translate-y-2"
-    aria-hidden="true"
-  >
-    <path d="M7 17L17 7M17 7H7M17 7v10" />
-  </svg>
-);
+const linkClass = "label inline-flex min-h-[2.75rem] items-center hover:text-fg";
 
 const Contact = () => {
-  const time = useLocalTime(siteMeta.timezone);
+  const time = useLocalTime();
   const [copied, setCopied] = useState(false);
 
-  const copyEmail = async () => {
+  useEffect(() => {
+    if (!copied) return undefined;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  const copy = async () => {
     try {
       await navigator.clipboard.writeText(siteMeta.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
     } catch {
-      /* clipboard unavailable — the mailto link still works */
+      window.location.href = `mailto:${siteMeta.email}`;
     }
   };
 
   return (
-    <footer>
-      <FadeUp
-        y={0}
-        className="flex items-baseline justify-between border-t hairline pt-5"
-      >
-        <span className="eyebrow">Contact</span>
-        <span className="font-mono text-[11px] tracking-[0.22em] text-mute">
-          /05
-        </span>
-      </FadeUp>
-
-      <div className="mt-14 sm:mt-20">
-        <RevealLines
-          as="h2"
-          lines={["Let's build", "something great."]}
-          className="font-display font-medium text-display-xl text-paper"
-        />
-
-        <FadeUp delay={0.25} className="mt-12 sm:mt-16">
-          <div className="flex flex-wrap items-center gap-5">
-            <Magnetic strength={0.2}>
-              <a
-                href={`mailto:${siteMeta.email}`}
-                data-cursor="link"
-                className="group inline-flex items-center gap-3 font-display text-xl xs:text-2xl sm:text-4xl text-paper hover:text-accent-soft transition-colors duration-300"
-              >
-                <span className="link-sweep break-all">{siteMeta.email}</span>
-                <ArrowIcon />
-              </a>
-            </Magnetic>
-            <button
-              onClick={copyEmail}
-              className="font-mono text-[10px] tracking-[0.2em] uppercase border hairline rounded-full px-4 py-2 text-mute hover:text-paper hover:border-accent-soft/50 transition-colors duration-300"
-              aria-live="polite"
-            >
-              {copied ? "Copied ✓" : "Copy"}
-            </button>
-          </div>
-        </FadeUp>
+    <footer id="contact" className="relative scroll-mt-0 overflow-hidden">
+      <div className="absolute inset-x-0 bottom-0 h-[34rem] max-h-[65%]" aria-hidden="true">
+        <Dunes />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-bg to-transparent" />
       </div>
 
-      {/* Meta grid */}
-      <div className="mt-20 sm:mt-28 grid grid-cols-1 sm:grid-cols-3 gap-10 border-t hairline pt-10">
-        <FadeUp delay={0.05}>
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-mute mb-4">
-            Phone
+      <div className="page relative pb-8 pt-20 lg:pt-28">
+        <div className="flex items-baseline justify-between border-t border-line pt-5">
+          <p className="eyebrow">Contact</p>
+          <p className="label" aria-hidden="true">
+            /05
           </p>
-          <p className="text-paper text-sm mb-3">{siteMeta.phone}</p>
-          <div className="flex gap-4">
-            <a
-              href={`tel:${siteMeta.phoneHref}`}
-              className="link-sweep font-mono text-[11px] tracking-[0.16em] uppercase text-mute hover:text-paper transition-colors"
-            >
-              Call
-            </a>
-            <a
-              href={`https://wa.me/${siteMeta.phoneHref.replace("+", "")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-sweep font-mono text-[11px] tracking-[0.16em] uppercase text-mute hover:text-paper transition-colors"
-            >
-              WhatsApp
-            </a>
-          </div>
-        </FadeUp>
+        </div>
 
-        <FadeUp delay={0.12}>
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-mute mb-4">
-            Socials
-          </p>
-          <ul className="space-y-2 list-none">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 text-sm text-mute hover:text-paper transition-colors duration-300"
-                >
-                  <span className="link-sweep">{s.label}</span>
-                  <ArrowIcon />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </FadeUp>
+        <h2 className="display mt-12 text-close lg:mt-16" data-reveal="">
+          <span className="mask">
+            <span>Let&apos;s build </span>
+          </span>
+          <span className="mask" style={{ "--i": 1 }}>
+            <span>something great.</span>
+          </span>
+        </h2>
 
-        <FadeUp delay={0.19}>
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-mute mb-4">
-            Location
-          </p>
-          <p className="text-paper text-sm">{siteMeta.location}</p>
-          <p className="mt-2 font-mono text-[11px] tracking-[0.14em] text-mute tabular-nums">
-            Local time — {time} GMT+1
-          </p>
-          <div className="mt-4 flex items-center gap-2.5">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-            </span>
-            <span className="text-[12px] text-mute">
-              {siteMeta.availability}
-            </span>
-          </div>
-        </FadeUp>
-      </div>
-
-      {/* Footer bar */}
-      <div className="mt-16 sm:mt-20 border-t hairline pt-6 pb-2 flex flex-wrap items-center justify-between gap-4">
-        <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-mute">
-          © 2026 {siteMeta.fullName}
-        </p>
-        <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-mute hidden sm:block">
-          Designed &amp; built with love
-        </p>
-        <button
-          onClick={() => scrollToTop()}
-          className="group inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] uppercase text-mute hover:text-paper transition-colors"
-        >
-          Back to top
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="transition-transform duration-500 ease-expo group-hover:-translate-y-1"
+        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4 lg:mt-16">
+          <a
+            href={`mailto:${siteMeta.email}`}
+            className="group inline-flex items-center gap-3 font-display text-[clamp(1.25rem,3vw,2.5rem)] transition-colors duration-300 hover:text-accent-text"
           >
-            <path d="M12 19V5M5 12l7-7 7 7" />
-          </svg>
-        </button>
+            <span className="sweep">{siteMeta.email}</span>
+            <Arrow className="text-[0.6em] transition-transform duration-500 ease-expo group-hover:-translate-y-1 group-hover:translate-x-1" />
+          </a>
+          <button
+            type="button"
+            onClick={copy}
+            className="label min-h-[2.75rem] rounded-full border border-line bg-bg/60 px-5 transition-colors duration-300 hover:border-accent hover:text-fg"
+          >
+            <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+          </button>
+          <a
+            href={siteMeta.cv}
+            download
+            className="label group inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border border-line bg-bg/60 px-5 transition-colors duration-300 hover:border-accent hover:text-fg"
+          >
+            Download CV
+            <Arrow
+              to="down"
+              className="transition-transform duration-500 ease-expo group-hover:translate-y-0.5"
+            />
+          </a>
+        </div>
+
+        <dl className="mt-20 grid gap-10 border-t border-line pt-10 sm:grid-cols-3 lg:mt-28">
+          <div>
+            <dt className="label">Phone</dt>
+            <dd className="mt-4">
+              {siteMeta.phone}
+              <span className="mt-1 flex gap-6">
+                <a href={`tel:${siteMeta.phoneHref}`} className={linkClass}>
+                  <span className="sweep">Call</span>
+                </a>
+                <a
+                  href={`https://wa.me/${siteMeta.phoneHref.slice(1)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={linkClass}
+                >
+                  <span className="sweep">WhatsApp</span>
+                </a>
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt className="label">Socials</dt>
+            <dd className="mt-2 flex flex-col items-start">
+              {socials.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="me noreferrer"
+                  className="group inline-flex min-h-[2.75rem] items-center gap-2 sm:min-h-[2.25rem]"
+                >
+                  <span className="sweep">{label}</span>
+                  <Arrow className="text-xs text-mute transition-transform duration-500 ease-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              ))}
+            </dd>
+          </div>
+          <div>
+            <dt className="label">Location</dt>
+            <dd className="mt-4">
+              {siteMeta.location}
+              {time && (
+                <span className="text-mute">
+                  , where it&apos;s <time>{time}</time>
+                </span>
+              )}
+              <span className="mt-3 flex items-center gap-2.5 text-mute">
+                <span className="h-2 w-2 rounded-full bg-emerald" />
+                {siteMeta.availability}
+              </span>
+            </dd>
+          </div>
+        </dl>
+
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-x-6 border-t border-line pt-3 lg:mt-20">
+          <p className="label">© 2026 {siteMeta.fullName}</p>
+          <a href="#main" className="label group flex min-h-[2.75rem] items-center gap-2 hover:text-fg">
+            Back to top
+            <Arrow
+              to="up"
+              className="transition-transform duration-500 ease-expo group-hover:-translate-y-1"
+            />
+          </a>
+        </div>
       </div>
     </footer>
   );
 };
 
-const ContactSection = SectionWrapper(Contact, "contact");
-export default ContactSection;
+export default Contact;
