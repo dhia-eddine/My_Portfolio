@@ -8,7 +8,7 @@ const Shot = ({ name, alt, sizes, eager = false, className = "" }) => (
     alt={alt}
     sizes={sizes}
     loading={eager ? "eager" : "lazy"}
-    decoding="async"
+    decoding={eager ? "sync" : "async"}
     className={`h-auto w-full ${className}`}
   />
 );

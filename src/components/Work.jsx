@@ -85,9 +85,10 @@ const Work = () => (
         <article key={project.id} data-reveal="">
           <PageLink
             to={projectPath(project.id)}
+            hero={project.hero.image}
             className="group grid items-center gap-x-14 gap-y-8 lg:grid-cols-12"
           >
-            <div data-morph="" className={`lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
+            <div data-morph="" className={`relative lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
               {media[project.id]}
             </div>
             <div className="lg:col-span-5">
